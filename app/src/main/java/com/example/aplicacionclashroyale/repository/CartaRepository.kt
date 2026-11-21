@@ -1,0 +1,85 @@
+package com.example.aplicacionclashroyale.repository
+
+import androidx.compose.runtime.mutableStateListOf
+import com.example.aplicacionclashroyale.model.Carta
+
+// Repositorio encargado de gestionar las cartas en memoria
+object CartaRepository {
+
+    // Lista observable por Compose (privada)
+    private val cartas = mutableStateListOf(
+        Carta(
+            1, "Caballero", "Común", 3,
+            "Una unidad resistente que ataca a los enemigos cuerpo a cuerpo."
+        ),
+        Carta(
+            2, "Gigante", "Rara", 5,
+            "Una unidad con muchos puntos de vida que ataca estructuras."
+        ),
+        Carta(
+            3, "Mosquetera", "Rara", 4,
+            "Ataca a distancia y puede alcanzar unidades terrestres y aéreas."
+        ),
+        Carta(
+            4, "Mini P.E.K.K.A.", "Rara", 4,
+            "Inflige mucho daño a un único objetivo mediante ataques cuerpo a cuerpo."
+        ),
+        Carta(
+            5, "Mago", "Rara", 5,
+            "Lanza ataques de área que dañan a varios enemigos."
+        ),
+        Carta(
+            6, "Dragón Bebé", "Épica", 4,
+            "Unidad aérea que realiza ataques de área contra sus enemigos."
+        ),
+        Carta(
+            7, "Arqueras", "Común", 3,
+            "Dos unidades que atacan a distancia con sus arcos."
+        ),
+        Carta(
+            8, "Valquiria", "Rara", 4,
+            "Una guerrera que realiza ataques giratorios contra enemigos cercanos."
+        ),
+        Carta(
+            9, "Príncipe", "Épica", 5,
+            "Carga contra sus enemigos e inflige un gran daño."
+        ),
+        Carta(
+            10, "Globo bombástico", "Épica", 5,
+            "Unidad aérea que ataca directamente las estructuras."
+        ),
+        Carta(
+            11, "Bruja", "Épica", 5,
+            "Ataca a distancia e invoca esqueletos para ayudarla."
+        ),
+        Carta(
+            12, "Ejército de esqueletos", "Épica", 3,
+            "Un grupo de esqueletos que rodea y ataca a sus enemigos."
+        )
+    )
+
+    // Identificador de la siguiente carta
+    private var siguienteId = 13
+
+    // Obtener todas las cartas (solo lectura desde fuera)
+    fun obtenerCartas(): List<Carta> = cartas
+
+    // Añadir una carta nueva
+    fun agregarCarta(nombre: String, rareza: String, elixir: Int, descripcion: String) {
+        cartas.add(Carta(siguienteId, nombre, rareza, elixir, descripcion))
+        siguienteId++
+    }
+
+    // Actualizar una carta existente
+    fun actualizarCarta(cartaActualizada: Carta) {
+        val indice = cartas.indexOfFirst { it.id == cartaActualizada.id }
+        if (indice != -1) {
+            cartas[indice] = cartaActualizada
+        }
+    }
+
+    // Eliminar una carta
+    fun eliminarCarta(id: Int) {
+        cartas.removeAll { it.id == id }
+    }
+}
