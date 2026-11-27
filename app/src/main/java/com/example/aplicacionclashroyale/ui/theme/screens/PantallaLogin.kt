@@ -24,8 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.aplicacionclashroyale.R
+import com.example.aplicacionclashroyale.ui.theme.AplicacionClashRoyaleTheme
 
 @Composable
 fun PantallaLogin(
@@ -138,5 +140,19 @@ fun PantallaLogin(
         TextButton(onClick = onIrARegistro) {
             Text("¿No tienes cuenta? Regístrate")
         }
+    }
+}
+// Vista previa de la pantalla
+@Preview(showBackground = true)
+@Composable
+fun VistaPreviaLogin() {
+    AplicacionClashRoyaleTheme {
+        PantallaLogin(
+            cargando = false,
+            error = null,
+            onEntrar = { _, _ -> },
+            onIrARegistro = {},
+            onIrARecuperar = {}
+        )
     }
 }
