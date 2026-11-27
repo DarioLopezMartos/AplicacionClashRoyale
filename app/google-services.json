@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "346301690319",
+    "project_id": "clashwiki-d5856",
+    "storage_bucket": "clashwiki-d5856.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346301690319:android:943696b54a12438b6162ba",
+        "android_client_info": {
+          "package_name": "com.example.aplicacionclashroyale"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDqK9s1nqruKWLLwO0Z5JNtHU0onuoo_l8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
