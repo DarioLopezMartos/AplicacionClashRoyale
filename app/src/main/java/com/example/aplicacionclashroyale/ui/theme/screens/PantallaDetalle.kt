@@ -1,3 +1,4 @@
+
 package com.example.aplicacionclashroyale.ui.theme.screens
 
 import androidx.compose.foundation.layout.Arrangement
@@ -5,8 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,68 +35,79 @@ fun PantallaDetalle(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+            .padding(24.dp)
     ) {
 
-        // Mostrar el nombre de la carta
-        Text(
-            text = carta.nombre,
-            fontSize = 30.sp,
-            color = Color(0xFF0D47A1)
-        )
-
-        // Mostrar la rareza
-        Text(
-            text = "Rareza: ${carta.rareza}",
-            fontSize = 18.sp,
-            modifier = Modifier.padding(top = 24.dp)
-        )
-
-        // Mostrar el coste de elixir
-        Text(
-            text = "Coste de elixir: ${carta.elixir}",
-            fontSize = 18.sp,
-            modifier = Modifier.padding(top = 16.dp)
-        )
-
-        // Mostrar la descripción
-        Text(
-            text = carta.descripcion,
-            fontSize = 16.sp,
-            modifier = Modifier.padding(top = 24.dp)
-        )
-
-        // Botón para volver al listado
-        Button(
+        // Flecha para volver al listado de cartas
+        IconButton(
             onClick = volverLista,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 32.dp)
+            modifier = Modifier.align(Alignment.Start)
         ) {
-            Text(text = "Volver a las cartas")
+            Icon(
+                imageVector = Icons.Default.ArrowBack,
+                contentDescription = "Volver a las cartas"
+            )
         }
 
-        // Botón para editar la carta
-        Button(
-            onClick = editarCarta,
+        // Información de la carta
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 12.dp)
+                .weight(1f),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text(text = "Editar carta")
-        }
 
-        // Botón para eliminar la carta
-        Button(
-            onClick = eliminarCarta,
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.error
-            ),
-            modifier = Modifier.fillMaxWidth().padding(top = 12.dp)
-        ) {
-            Text(text = "Eliminar carta")
+            // Mostrar el nombre de la carta
+            Text(
+                text = carta.nombre,
+                fontSize = 30.sp,
+                color = Color(0xFF0D47A1)
+            )
+
+            // Mostrar la rareza
+            Text(
+                text = "Rareza: ${carta.rareza}",
+                fontSize = 18.sp,
+                modifier = Modifier.padding(top = 24.dp)
+            )
+
+            // Mostrar el coste de elixir
+            Text(
+                text = "Coste de elixir: ${carta.elixir}",
+                fontSize = 18.sp,
+                modifier = Modifier.padding(top = 16.dp)
+            )
+
+            // Mostrar la descripción
+            Text(
+                text = carta.descripcion,
+                fontSize = 16.sp,
+                modifier = Modifier.padding(top = 24.dp)
+            )
+
+            // Botón para editar la carta
+            Button(
+                onClick = editarCarta,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 32.dp)
+            ) {
+                Text(text = "Editar carta")
+            }
+
+            // Botón para eliminar la carta
+            Button(
+                onClick = eliminarCarta,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.error
+                ),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 12.dp)
+            ) {
+                Text(text = "Eliminar carta")
+            }
         }
     }
 }

@@ -5,15 +5,9 @@ import com.google.firebase.auth.FirebaseAuth
 
 object AuthRepository {
 
-    // Obtener la instancia de Firebase Authentication
     private val auth = FirebaseAuth.getInstance()
 
-    // Comprobar si hay un usuario con sesión iniciada
-    fun usuarioAutenticado(): Boolean {
-        return auth.currentUser != null
-    }
-
-    // Registrar un usuario nuevo
+    // Registrar un usuario
     fun registrar(
         email: String,
         password: String,
@@ -26,13 +20,14 @@ object AuthRepository {
                 } else {
                     resultado(
                         false,
-                        tarea.exception?.localizedMessage ?: "No se ha podido crear la cuenta"
+                        tarea.exception?.localizedMessage
+                            ?: "No se ha podido crear la cuenta"
                     )
                 }
             }
     }
 
-    // Iniciar sesión
+    // Iniciar sesión con correo y contraseña
     fun iniciarSesion(
         email: String,
         password: String,
@@ -45,7 +40,26 @@ object AuthRepository {
                 } else {
                     resultado(
                         false,
-                        tarea.exception?.localizedMessage ?: "No se ha podido iniciar sesión"
+                        tarea.exception?.localizedMessage
+                            ?: "No se ha podido iniciar sesión"
+                    )
+                }
+            }
+    }
+
+    // Iniciar sesión como invitado
+    fun iniciarSesionAnonima(
+        resultado: (Boolean, String?) -> Unit
+    ) {
+        auth.signInAnonymously()
+            .addOnCompleteListener { tarea ->
+                if (tarea.isSuccessful) {
+                    resultado(true, null)
+                } else {
+                    resultado(
+                        false,
+                        tarea.exception?.localizedMessage
+                            ?: "No se ha podido entrar como invitado"
                     )
                 }
             }
@@ -63,7 +77,8 @@ object AuthRepository {
                 } else {
                     resultado(
                         false,
-                        tarea.exception?.localizedMessage ?: "No se ha podido enviar el correo"
+                        tarea.exception?.localizedMessage
+                            ?: "No se ha podido enviar el correo"
                     )
                 }
             }

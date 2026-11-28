@@ -95,6 +95,7 @@ fun AppPantallas() {
             cargando = cargando,
             error = error,
 
+            // Iniciar sesión con correo y contraseña
             onEntrar = { email, clave ->
 
                 cargando = true
@@ -116,16 +117,36 @@ fun AppPantallas() {
                 }
             },
 
+            // Ir al registro
             onIrARegistro = {
                 error = null
                 mensaje = null
                 pantalla = "registro"
             },
 
+            // Ir a recuperar contraseña
             onIrARecuperar = {
                 error = null
                 mensaje = null
                 pantalla = "recuperar"
+            },
+
+            // Entrar como invitado
+            onEntrarInvitado = {
+                cargando = true
+                error = null
+
+                AuthRepository.iniciarSesionAnonima { correcto, mensajeError ->
+
+                    cargando = false
+
+                    if (correcto) {
+                        error = null
+                        pantalla = "principal"
+                    } else {
+                        error = mensajeError
+                    }
+                }
             }
         )
 
@@ -135,6 +156,7 @@ fun AppPantallas() {
             cargando = cargando,
             error = error,
 
+            // Registrar un usuario
             onRegistrar = { email, clave ->
 
                 cargando = true
@@ -149,6 +171,7 @@ fun AppPantallas() {
 
                     if (correcto) {
 
+                        // Cerramos la sesión creada automáticamente al registrarse
                         AuthRepository.cerrarSesion()
 
                         error = null
@@ -161,6 +184,7 @@ fun AppPantallas() {
                 }
             },
 
+            // Volver al login
             onVolverLogin = {
                 error = null
                 pantalla = "login"
@@ -174,6 +198,7 @@ fun AppPantallas() {
             error = error,
             mensaje = mensaje,
 
+            // Enviar correo de recuperación
             onEnviar = { email ->
 
                 cargando = true
@@ -196,6 +221,7 @@ fun AppPantallas() {
                 }
             },
 
+            // Volver al login
             onVolverLogin = {
                 error = null
                 mensaje = null
@@ -216,6 +242,7 @@ fun AppPantallas() {
                     mostrarDialogoCrear = true
                 },
 
+                // Cerrar sesión
                 cerrarSesion = {
                     AuthRepository.cerrarSesion()
 
@@ -247,6 +274,7 @@ fun AppPantallas() {
         }
     }
 
+    // Diálogo para crear una carta
     if (mostrarDialogoCrear) {
 
         DialogoCarta(
@@ -270,6 +298,7 @@ fun AppPantallas() {
         )
     }
 
+    // Diálogo para editar una carta
     if (mostrarDialogoEditar && cartaSeleccionada != null) {
 
         DialogoCarta(
@@ -296,6 +325,7 @@ fun AppPantallas() {
         )
     }
 
+    // Diálogo para eliminar una carta
     if (mostrarDialogoEliminar && cartaSeleccionada != null) {
 
         DialogoEliminarCarta(

@@ -35,17 +35,16 @@ fun PantallaLogin(
     error: String?,
     onEntrar: (String, String) -> Unit,
     onIrARegistro: () -> Unit,
-    onIrARecuperar: () -> Unit
+    onIrARecuperar: () -> Unit,
+    onEntrarInvitado: () -> Unit
 ) {
 
     var email by rememberSaveable { mutableStateOf("") }
     var clave by rememberSaveable { mutableStateOf("") }
     var mostrarErrores by rememberSaveable { mutableStateOf(false) }
 
-
     val errorEmail = !email.contains("@")
     val errorClave = clave.length < 6
-
 
     Column(
         modifier = Modifier
@@ -79,7 +78,10 @@ fun PantallaLogin(
         )
 
         if (mostrarErrores && errorEmail) {
-            Text("Introduce un correo válido", color = MaterialTheme.colorScheme.error)
+            Text(
+                "Introduce un correo válido",
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         // Contraseña
@@ -95,7 +97,10 @@ fun PantallaLogin(
         )
 
         if (mostrarErrores && errorClave) {
-            Text("Mínimo 6 caracteres", color = MaterialTheme.colorScheme.error)
+            Text(
+                "Mínimo 6 caracteres",
+                color = MaterialTheme.colorScheme.error
+            )
         }
 
         // Error de Firebase
@@ -132,16 +137,31 @@ fun PantallaLogin(
         }
 
         // Recuperar contraseña
-        TextButton(onClick = onIrARecuperar) {
+        TextButton(
+            onClick = onIrARecuperar,
+            enabled = !cargando
+        ) {
             Text("¿Has olvidado la contraseña?")
         }
 
         // Ir al registro
-        TextButton(onClick = onIrARegistro) {
+        TextButton(
+            onClick = onIrARegistro,
+            enabled = !cargando
+        ) {
             Text("¿No tienes cuenta? Regístrate")
+        }
+
+        // Entrar como invitado
+        TextButton(
+            onClick = onEntrarInvitado,
+            enabled = !cargando
+        ) {
+            Text("Entrar como invitado")
         }
     }
 }
+
 // Vista previa de la pantalla
 @Preview(showBackground = true)
 @Composable
@@ -152,7 +172,8 @@ fun VistaPreviaLogin() {
             error = null,
             onEntrar = { _, _ -> },
             onIrARegistro = {},
-            onIrARecuperar = {}
+            onIrARecuperar = {},
+            onEntrarInvitado = {}
         )
     }
 }
