@@ -37,16 +37,16 @@ fun PantallaLogin(
     onIrARegistro: () -> Unit,
     onIrARecuperar: () -> Unit
 ) {
-    // Paso 1: Guardar los datos introducidos
+
     var email by rememberSaveable { mutableStateOf("") }
     var clave by rememberSaveable { mutableStateOf("") }
     var mostrarErrores by rememberSaveable { mutableStateOf(false) }
 
-    // Paso 2: Comprobar los campos
+
     val errorEmail = !email.contains("@")
     val errorClave = clave.length < 6
 
-    // Paso 3: Mostrar el contenido
+
     Column(
         modifier = Modifier
             .fillMaxSize()
