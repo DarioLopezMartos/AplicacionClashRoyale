@@ -1,6 +1,7 @@
 
 package com.example.aplicacionclashroyale.ui.theme
 
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -34,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -44,7 +46,7 @@ import kotlinx.coroutines.launch
 fun NavegacionPrincipal(
     navController: NavHostController,
     cerrarSesion: () -> Unit,
-    contenido: @Composable (androidx.compose.foundation.layout.PaddingValues) -> Unit
+    contenido: @Composable (PaddingValues) -> Unit
 ) {
     val entradaActual by navController.currentBackStackEntryAsState()
     val rutaActual = entradaActual?.destination?.route
@@ -53,7 +55,8 @@ fun NavegacionPrincipal(
 
     val titulo = when (rutaActual) {
         "inicio" -> "Clash Wiki"
-        "cartas" -> "Cartas"
+        "misCartas" -> "Mis cartas"
+        "cartasComunes" -> "Colección"
         else -> "Detalle de carta"
     }
 
@@ -72,7 +75,7 @@ fun NavegacionPrincipal(
                 Text(
                     text = "Clash Wiki",
                     style = MaterialTheme.typography.headlineSmall,
-                    modifier = androidx.compose.ui.Modifier.padding(16.dp)
+                    modifier = Modifier.padding(16.dp)
                 )
 
                 NavigationDrawerItem(
@@ -95,8 +98,8 @@ fun NavegacionPrincipal(
                 )
 
                 NavigationDrawerItem(
-                    label = { Text("Cartas") },
-                    selected = rutaActual == "cartas",
+                    label = { Text("Mis cartas") },
+                    selected = rutaActual == "misCartas",
                     icon = {
                         Icon(Icons.Default.List, contentDescription = null)
                     },
@@ -104,7 +107,26 @@ fun NavegacionPrincipal(
                         alcance.launch {
                             estadoMenu.close()
                         }
-                        navController.navigate("cartas") {
+                        navController.navigate("misCartas") {
+                            popUpTo("inicio") {
+                                inclusive = false
+                            }
+                            launchSingleTop = true
+                        }
+                    }
+                )
+
+                NavigationDrawerItem(
+                    label = { Text("Colección") },
+                    selected = rutaActual == "cartasComunes",
+                    icon = {
+                        Icon(Icons.Default.List, contentDescription = null)
+                    },
+                    onClick = {
+                        alcance.launch {
+                            estadoMenu.close()
+                        }
+                        navController.navigate("cartasComunes") {
                             popUpTo("inicio") {
                                 inclusive = false
                             }
@@ -234,9 +256,9 @@ fun NavegacionPrincipal(
                         )
 
                         NavigationBarItem(
-                            selected = rutaActual == "cartas",
+                            selected = rutaActual == "misCartas",
                             onClick = {
-                                navController.navigate("cartas") {
+                                navController.navigate("misCartas") {
                                     popUpTo("inicio") {
                                         inclusive = false
                                     }
@@ -247,7 +269,25 @@ fun NavegacionPrincipal(
                                 Icon(Icons.Default.List, contentDescription = null)
                             },
                             label = {
-                                Text("Cartas")
+                                Text("Mis cartas")
+                            }
+                        )
+
+                        NavigationBarItem(
+                            selected = rutaActual == "cartasComunes",
+                            onClick = {
+                                navController.navigate("cartasComunes") {
+                                    popUpTo("inicio") {
+                                        inclusive = false
+                                    }
+                                    launchSingleTop = true
+                                }
+                            },
+                            icon = {
+                                Icon(Icons.Default.List, contentDescription = null)
+                            },
+                            label = {
+                                Text("Colección")
                             }
                         )
                     }
@@ -290,7 +330,7 @@ fun NavegacionPrincipal(
                 Text("Ayuda")
             },
             text = {
-                Text("Utiliza el menú inferior o el menú lateral para navegar entre Inicio y Cartas. Selecciona una carta para consultar sus detalles.")
+                Text("Utiliza el menú inferior o el menú lateral para navegar entre Inicio, Mis cartas y Cartas comunes. En Mis cartas puedes gestionar tus cartas y en Cartas comunes puedes consultar las cartas compartidas.")
             },
             confirmButton = {
                 TextButton(

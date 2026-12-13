@@ -20,6 +20,7 @@ import com.example.aplicacionclashroyale.model.Carta
 import com.example.aplicacionclashroyale.repository.CartaRepository
 import com.example.aplicacionclashroyale.ui.theme.dialogs.DialogoCarta
 import com.example.aplicacionclashroyale.ui.theme.dialogs.DialogoEliminarCarta
+import com.example.aplicacionclashroyale.ui.theme.screens.PantallaCartasComunes
 import com.example.aplicacionclashroyale.ui.theme.screens.PantallaDetalle
 import com.example.aplicacionclashroyale.ui.theme.screens.PantallaInicio
 import com.example.aplicacionclashroyale.ui.theme.screens.PantallaLogin
@@ -242,13 +243,13 @@ fun ZonaAutenticada(
             composable("inicio") {
                 PantallaInicio(
                     verCartas = {
-                        navController.navigate("cartas")
+                        navController.navigate("misCartas")
                     }
                 )
             }
 
-            // Catálogo de cartas
-            composable("cartas") {
+            // Lista de cartas propias
+            composable("misCartas") {
                 PantallaPrincipal(
                     seleccionarCarta = { id ->
                         cartaSeleccionadaId = id
@@ -260,7 +261,12 @@ fun ZonaAutenticada(
                 )
             }
 
-            // Detalle de una carta
+            // Lista de cartas comunes
+            composable("cartasComunes") {
+                PantallaCartasComunes()
+            }
+
+            // Detalle de una carta propia
             composable(
                 route = "detalle/{cartaId}",
                 arguments = listOf(
