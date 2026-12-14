@@ -22,7 +22,9 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -36,6 +38,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -71,10 +74,14 @@ fun NavegacionPrincipal(
         drawerState = estadoMenu,
         gesturesEnabled = !esDetalle,
         drawerContent = {
-            ModalDrawerSheet {
+            ModalDrawerSheet(
+                drawerContainerColor = AzulOscuro,
+                drawerContentColor = Color.White
+            ) {
                 Text(
                     text = "Clash Wiki",
                     style = MaterialTheme.typography.headlineSmall,
+                    color = Color.White,
                     modifier = Modifier.padding(16.dp)
                 )
 
@@ -84,14 +91,17 @@ fun NavegacionPrincipal(
                     icon = {
                         Icon(Icons.Default.Home, contentDescription = null)
                     },
+                    colors = NavigationDrawerItemDefaults.colors(
+                        unselectedTextColor = Color.White,
+                        unselectedIconColor = Color.White,
+                        selectedTextColor = Color.White,
+                        selectedIconColor = Color.White,
+                        selectedContainerColor = AzulBoton
+                    ),
                     onClick = {
-                        alcance.launch {
-                            estadoMenu.close()
-                        }
+                        alcance.launch { estadoMenu.close() }
                         navController.navigate("inicio") {
-                            popUpTo("inicio") {
-                                inclusive = false
-                            }
+                            popUpTo("inicio") { inclusive = false }
                             launchSingleTop = true
                         }
                     }
@@ -103,14 +113,17 @@ fun NavegacionPrincipal(
                     icon = {
                         Icon(Icons.Default.List, contentDescription = null)
                     },
+                    colors = NavigationDrawerItemDefaults.colors(
+                        unselectedTextColor = Color.White,
+                        unselectedIconColor = Color.White,
+                        selectedTextColor = Color.White,
+                        selectedIconColor = Color.White,
+                        selectedContainerColor = AzulBoton
+                    ),
                     onClick = {
-                        alcance.launch {
-                            estadoMenu.close()
-                        }
+                        alcance.launch { estadoMenu.close() }
                         navController.navigate("misCartas") {
-                            popUpTo("inicio") {
-                                inclusive = false
-                            }
+                            popUpTo("inicio") { inclusive = false }
                             launchSingleTop = true
                         }
                     }
@@ -122,14 +135,17 @@ fun NavegacionPrincipal(
                     icon = {
                         Icon(Icons.Default.List, contentDescription = null)
                     },
+                    colors = NavigationDrawerItemDefaults.colors(
+                        unselectedTextColor = Color.White,
+                        unselectedIconColor = Color.White,
+                        selectedTextColor = Color.White,
+                        selectedIconColor = Color.White,
+                        selectedContainerColor = AzulBoton
+                    ),
                     onClick = {
-                        alcance.launch {
-                            estadoMenu.close()
-                        }
+                        alcance.launch { estadoMenu.close() }
                         navController.navigate("cartasComunes") {
-                            popUpTo("inicio") {
-                                inclusive = false
-                            }
+                            popUpTo("inicio") { inclusive = false }
                             launchSingleTop = true
                         }
                     }
@@ -138,6 +154,10 @@ fun NavegacionPrincipal(
                 NavigationDrawerItem(
                     label = { Text("Cerrar sesión") },
                     selected = false,
+                    colors = NavigationDrawerItemDefaults.colors(
+                        unselectedTextColor = Color.White,
+                        unselectedIconColor = Color.White
+                    ),
                     onClick = {
                         alcance.launch {
                             estadoMenu.close()
@@ -160,9 +180,7 @@ fun NavegacionPrincipal(
                                 if (esDetalle) {
                                     navController.popBackStack()
                                 } else {
-                                    alcance.launch {
-                                        estadoMenu.open()
-                                    }
+                                    alcance.launch { estadoMenu.open() }
                                 }
                             }
                         ) {
@@ -182,9 +200,7 @@ fun NavegacionPrincipal(
                     },
                     actions = {
                         IconButton(
-                            onClick = {
-                                mostrarAcercaDe = true
-                            }
+                            onClick = { mostrarAcercaDe = true }
                         ) {
                             Icon(
                                 Icons.Default.Info,
@@ -193,9 +209,7 @@ fun NavegacionPrincipal(
                         }
 
                         IconButton(
-                            onClick = {
-                                mostrarOpciones = true
-                            }
+                            onClick = { mostrarOpciones = true }
                         ) {
                             Icon(
                                 Icons.Default.MoreVert,
@@ -227,68 +241,80 @@ fun NavegacionPrincipal(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        actionIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        containerColor = AzulBarra,
+                        titleContentColor = Color.White,
+                        navigationIconContentColor = Color.White,
+                        actionIconContentColor = Color.White
                     )
                 )
             },
             bottomBar = {
                 if (!esDetalle) {
-                    NavigationBar {
+                    NavigationBar(
+                        containerColor = AzulBarra,
+                        contentColor = Color.White
+                    ) {
                         NavigationBarItem(
                             selected = rutaActual == "inicio",
                             onClick = {
                                 navController.navigate("inicio") {
-                                    popUpTo("inicio") {
-                                        inclusive = false
-                                    }
+                                    popUpTo("inicio") { inclusive = false }
                                     launchSingleTop = true
                                 }
                             },
                             icon = {
                                 Icon(Icons.Default.Home, contentDescription = null)
                             },
-                            label = {
-                                Text("Inicio")
-                            }
+                            label = { Text("Inicio") },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Color.White,
+                                selectedTextColor = Color.White,
+                                unselectedIconColor = Color.White,
+                                unselectedTextColor = Color.White,
+                                indicatorColor = AzulBoton
+                            )
                         )
 
                         NavigationBarItem(
                             selected = rutaActual == "misCartas",
                             onClick = {
                                 navController.navigate("misCartas") {
-                                    popUpTo("inicio") {
-                                        inclusive = false
-                                    }
+                                    popUpTo("inicio") { inclusive = false }
                                     launchSingleTop = true
                                 }
                             },
                             icon = {
                                 Icon(Icons.Default.List, contentDescription = null)
                             },
-                            label = {
-                                Text("Mis cartas")
-                            }
+                            label = { Text("Mis cartas") },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Color.White,
+                                selectedTextColor = Color.White,
+                                unselectedIconColor = Color.White,
+                                unselectedTextColor = Color.White,
+                                indicatorColor = AzulBoton
+                            )
                         )
 
                         NavigationBarItem(
                             selected = rutaActual == "cartasComunes",
                             onClick = {
                                 navController.navigate("cartasComunes") {
-                                    popUpTo("inicio") {
-                                        inclusive = false
-                                    }
+                                    popUpTo("inicio") { inclusive = false }
                                     launchSingleTop = true
                                 }
                             },
                             icon = {
                                 Icon(Icons.Default.List, contentDescription = null)
                             },
-                            label = {
-                                Text("Colección")
-                            }
+                            label = { Text("Colección") },
+                            colors = NavigationBarItemDefaults.colors(
+                                selectedIconColor = Color.White,
+                                selectedTextColor = Color.White,
+                                unselectedIconColor = Color.White,
+                                unselectedTextColor = Color.White,
+                                indicatorColor = AzulBoton
+                            )
                         )
                     }
                 }
@@ -311,9 +337,7 @@ fun NavegacionPrincipal(
             },
             confirmButton = {
                 TextButton(
-                    onClick = {
-                        mostrarAcercaDe = false
-                    }
+                    onClick = { mostrarAcercaDe = false }
                 ) {
                     Text("Aceptar")
                 }
@@ -334,9 +358,7 @@ fun NavegacionPrincipal(
             },
             confirmButton = {
                 TextButton(
-                    onClick = {
-                        mostrarAyuda = false
-                    }
+                    onClick = { mostrarAyuda = false }
                 ) {
                     Text("Aceptar")
                 }

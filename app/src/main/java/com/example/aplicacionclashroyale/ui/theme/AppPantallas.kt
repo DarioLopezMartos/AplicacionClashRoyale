@@ -18,6 +18,7 @@ import androidx.navigation.navArgument
 import com.example.aplicacionclashroyale.AuthRepository
 import com.example.aplicacionclashroyale.model.Carta
 import com.example.aplicacionclashroyale.repository.CartaRepository
+import com.example.aplicacionclashroyale.repository.CartasComunesRepository
 import com.example.aplicacionclashroyale.ui.theme.dialogs.DialogoCarta
 import com.example.aplicacionclashroyale.ui.theme.dialogs.DialogoEliminarCarta
 import com.example.aplicacionclashroyale.ui.theme.screens.PantallaCartasComunes
@@ -261,9 +262,13 @@ fun ZonaAutenticada(
                 )
             }
 
-            // Lista de cartas comunes
+            // Lista de cartas de colección
             composable("cartasComunes") {
-                PantallaCartasComunes()
+                PantallaCartasComunes(
+                    seleccionarCarta = { id ->
+                        navController.navigate("detalleColeccion/$id")
+                    }
+                )
             }
 
             // Detalle de una carta propia
@@ -275,7 +280,9 @@ fun ZonaAutenticada(
                     }
                 )
             ) { entrada ->
+
                 val cartaId = entrada.arguments?.getInt("cartaId")
+
                 val carta = cartas.find {
                     it.id == cartaId
                 }
@@ -290,7 +297,36 @@ fun ZonaAutenticada(
                         eliminarCarta = {
                             cartaSeleccionadaId = carta.id
                             mostrarDialogoEliminar = true
-                        }
+                        },
+                        editable = true
+                    )
+                }
+            }
+
+            // Detalle de una carta de colección
+            composable(
+                route = "detalleColeccion/{cartaId}",
+                arguments = listOf(
+                    navArgument("cartaId") {
+                        type = NavType.IntType
+                    }
+                )
+            ) { entrada ->
+
+                val cartaId = entrada.arguments?.getInt("cartaId")
+
+                val carta = CartasComunesRepository
+                    .obtenerCartasComunes()
+                    .find {
+                        it.id == cartaId
+                    }
+
+                if (carta != null) {
+                    PantallaDetalle(
+                        carta = carta,
+                        editarCarta = {},
+                        eliminarCarta = {},
+                        editable = false
                     )
                 }
             }
